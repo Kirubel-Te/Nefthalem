@@ -1,8 +1,13 @@
-
+import  Header  from "@/app/components/header"
 
 const Home = () => {
   return(
-    <div>HomePage</div>
+    <div className = "">
+      <Header />
+      <main>
+        
+      </main>
+    </div>
   )
 }
 
