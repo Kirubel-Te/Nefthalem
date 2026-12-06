@@ -26,6 +26,9 @@ const Home = () => {
           ))}
         </div>
       </section>
+      <section className="mx-auto mt-8 w-full px-4 pb-8" aria-labelledby="my-favorites-heading">
+        <h1 id="my-favorites-heading" className="mb-4 text-2xl font-bold">My Favorites</h1>
+      </section>
     </main>
   );
 }
