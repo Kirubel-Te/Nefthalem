@@ -33,7 +33,7 @@ const FavoriteSongCard = ({ title, genre, category }: FavoriteSongCardProps) => 
           />
         </button>
       </div>
-      <div className="flex flex-col gap-2 py-3">
+      <div className="flex flex-col gap-10 py-3">
         <h3 className="line-clamp-2 text-lg font-semibold text-[#1B3764]">{title}</h3>
         <p className="text-sm font-medium text-[#4C5F7C]">{genre}</p>
       </div>
