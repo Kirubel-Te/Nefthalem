@@ -18,7 +18,7 @@ const favoriteSongs = [
 const Home = () => {
   return (
     <main className="flex-1 text-[#1B3764]">
-      <p className="mt-8 px-4 text-lg font-medium">Welcome back, Kirubel</p>
+      <p className="mt-8 px-4 text-3xl font-bold">Welcome back, Kirubel</p>
       <div className="mx-auto mt-4 w-full px-4">
         <SearchBar />
         <ScriptureVerseCard />
