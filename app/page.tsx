@@ -26,8 +26,8 @@ const Home = () => {
       <section className="mx-auto mt-8 w-full px-4 pb-8" aria-labelledby="recently-added-heading">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h1 id="recently-added-heading" className="text-2xl font-bold">Recently Added</h1>
-          <Link href="/songs" className="shrink-0 text-sm font-semibold text-[#1B3764] hover:text-[#4C5F7C]">
-            See all
+          <Link href="/songs" className="shrink-0 text-sm font-semibold text-[#1B3764] hover:text-[#4C5F7C] hover:underline">
+            See All
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -39,8 +39,8 @@ const Home = () => {
       <section className="mx-auto mt-8 w-full px-4 pb-8" aria-labelledby="my-favorites-heading">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 id="my-favorites-heading" className="text-2xl font-bold">My Favorites</h2>
-          <Link href="/favorites" className="shrink-0 text-sm font-semibold text-[#1B3764] hover:text-[#4C5F7C]">
-            View all
+          <Link href="/favorites" className="shrink-0 text-sm font-semibold text-[#1B3764] hover:text-[#4C5F7C] hover:underline">
+            View All
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
