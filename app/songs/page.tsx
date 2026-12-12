@@ -131,6 +131,9 @@ const Songs = () => {
                     <option value="title">Title A–Z</option>
                 </select>
             </div>
+            <p className="mt-4 px-4 text-base font-light text-[#4C5F7C]">
+                {filteredSongs.length} song{filteredSongs.length !== 1 ? "s" : ""} found
+            </p>
             <section className="mx-auto mt-5 w-full px-4 pb-8" aria-label={`${activeCategory} songs`}>
                 {filteredSongs.length > 0 ? (
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
