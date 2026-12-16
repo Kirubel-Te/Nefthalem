@@ -1,10 +1,25 @@
 
+import { Suspense } from "react"
 
-const SingleSongPage = () => {
+type SongPageProps = {
+    params: Promise<{ id: string }>
+}
+
+const SongContent = async ({ params }: SongPageProps) => {
+    const { id } = await params
+
     return (
-        <div>
-            <p>single song page</p>
-        </div>
+        <main className="flex-1 p-4">
+            <p>Single song page {id}</p>
+        </main>
+    )
+}
+
+const SingleSongPage = ({ params }: SongPageProps) => {
+    return (
+        <Suspense fallback={<main className="flex-1 p-4">Loading song...</main>}>
+            <SongContent params={params} />
+        </Suspense>
     )
 }
 
