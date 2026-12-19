@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import type { FormEvent } from "react"
-import { Plus, X } from "lucide-react"
+import { Plus } from "lucide-react"
+import Link from "next/link"
 import SearchBar from "../../components/SearchBar"
 import SongCard from "../../components/SongCard"
 
@@ -25,8 +25,7 @@ const INITIAL_SONGS: Song[] = [
 const Songs = () => {
     const [activeCategory, setActiveCategory] = useState("All")
     const [sortOrder, setSortOrder] = useState<"recent" | "title">("recent")
-    const [songs, setSongs] = useState(INITIAL_SONGS)
-    const [isAddSongOpen, setIsAddSongOpen] = useState(false)
+    const songs = INITIAL_SONGS
     const filteredSongs = songs
         .filter((song) => activeCategory === "All" || song.category === activeCategory || song.genre === activeCategory)
         .sort((first, second) =>
@@ -34,31 +33,6 @@ const Songs = () => {
                 ? first.title.localeCompare(second.title)
                 : second.addedOrder - first.addedOrder
         )
-
-    const handleAddSong = (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault()
-        const formData = new FormData(event.currentTarget)
-        const title = String(formData.get("title") ?? "").trim()
-        const genre = String(formData.get("genre") ?? "").trim()
-        const category = String(formData.get("category") ?? "")
-        const musicalKey = String(formData.get("musicalKey") ?? "").trim()
-
-        if (!title || !genre || !musicalKey) return
-
-        setSongs((currentSongs) => [
-            ...currentSongs,
-            {
-                title,
-                genre,
-                category,
-                musicalKey,
-                addedOrder: Math.max(0, ...currentSongs.map((song) => song.addedOrder)) + 1,
-            },
-        ])
-        setActiveCategory("All")
-        setSortOrder("recent")
-        setIsAddSongOpen(false)
-    }
 
     return (
         <main className="flex-1 text-[#1B3764]">
@@ -80,15 +54,14 @@ const Songs = () => {
                         <option value="title">Title A–Z</option>
                     </select>
                 </div>
-                <button
-                    type="button"
-                    onClick={() => setIsAddSongOpen(true)}
+                <Link
+                    href="/add-song"
                     className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1B3764] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#294878] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:px-4 lg:hidden"
                 >
                     <Plus size={18} aria-hidden="true" />
                     <span className="sm:hidden">Add</span>
                     <span className="hidden sm:inline">Add Song</span>
-                </button>
+                </Link>
             </div>
             <div className="mx-auto mt-4 w-full px-4">
                 <SearchBar />
@@ -153,53 +126,6 @@ const Songs = () => {
                     </p>
                 )}
             </section>
-            {isAddSongOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0F1A2E]/50 p-4">
-                    <section
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="add-song-title"
-                        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl sm:p-6"
-                    >
-                        <div className="mb-5 flex items-center justify-between gap-4">
-                            <h2 id="add-song-title" className="text-xl font-bold">Add a song</h2>
-                            <button
-                                type="button"
-                                onClick={() => setIsAddSongOpen(false)}
-                                aria-label="Close add song form"
-                                className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] hover:bg-[#EDF0FF]"
-                            >
-                                <X size={20} aria-hidden="true" />
-                            </button>
-                        </div>
-                        <form onSubmit={handleAddSong} className="grid gap-4">
-                            <label className="grid gap-1.5 text-sm font-medium">
-                                Song title
-                                <input name="title" required autoFocus className="min-h-11 rounded-xl border border-[#DCE3F0] px-3 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCA42]" />
-                            </label>
-                            <label className="grid gap-1.5 text-sm font-medium">
-                                Genre
-                                <input name="genre" required placeholder="e.g. Gospel, Rock" className="min-h-11 rounded-xl border border-[#DCE3F0] px-3 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCA42]" />
-                            </label>
-                            <label className="grid gap-1.5 text-sm font-medium">
-                                Category
-                                <select name="category" className="min-h-11 rounded-xl border border-[#DCE3F0] bg-white px-3 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCA42]">
-                                    {CATEGORIES.filter((category) => category !== "All").map((category) => (
-                                        <option key={category} value={category}>{category}</option>
-                                    ))}
-                                </select>
-                            </label>
-                            <label className="grid gap-1.5 text-sm font-medium">
-                                Key
-                                <input name="musicalKey" required placeholder="e.g. G Major" className="min-h-11 rounded-xl border border-[#DCE3F0] px-3 font-normal focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFCA42]" />
-                            </label>
-                            <button type="submit" className="mt-1 min-h-11 rounded-full bg-[#1B3764] px-4 font-semibold text-white hover:bg-[#294878]">
-                                Add Song
-                            </button>
-                        </form>
-                    </section>
-                </div>
-            )}
         </main>
     )
 }

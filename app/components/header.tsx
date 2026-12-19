@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import {Heart, Home, Moon, Search, UserRound, EighthNotes} from "lucide-react"
+import {Heart, Home, Moon, Search, UserRound, EighthNotes, Plus} from "lucide-react"
 import NavigationLink from "./NavigationLink"
 
 const Header = () => {
@@ -39,10 +39,10 @@ const Header = () => {
                 <button type="button" aria-label="Search" className="flex h-10 w-10 items-center justify-center p-0 lg:h-11 lg:w-11">
                     <Search className="w-6 h-6 text-[#1B3764]" />
                 </button>
-                <button type="button" className="hidden min-h-11 items-center gap-2 rounded-full bg-[#1B3764] px-4 text-sm font-semibold text-[#EDF0FF] lg:flex">
-                    <span aria-hidden="true">+</span>
+                <Link href="/add-song" className="hidden min-h-11 items-center gap-2 rounded-full bg-[#1B3764] px-4 text-sm font-semibold text-[#EDF0FF] transition-colors hover:bg-[#294878] lg:flex cursor-pointer">
+                    <span aria-hidden="true"><Plus className="w-5 h-5" /></span>
                     <span>Add Song</span>
-                </button>
+                </Link>
             </div>
             
         </header>
