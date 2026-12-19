@@ -48,7 +48,7 @@ const Songs = () => {
                         id="song-sort-desktop"
                         value={sortOrder}
                         onChange={(event) => setSortOrder(event.target.value === "title" ? "title" : "recent")}
-                        className="min-h-11 max-w-[190px] rounded-full border border-[#DCE3F0] bg-white px-4 text-sm font-medium text-[#1B3764] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                        className="min-h-11 max-w-47.5 rounded-full border border-[#DCE3F0] bg-white px-4 text-sm font-medium text-[#1B3764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                     >
                         <option value="recent">Recently added</option>
                         <option value="title">Title A–Z</option>
@@ -56,7 +56,7 @@ const Songs = () => {
                 </div>
                 <Link
                     href="/add-song"
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1B3764] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#294878] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:px-4 lg:hidden"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1B3764] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#294878] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:px-4 lg:hidden"
                 >
                     <Plus size={18} aria-hidden="true" />
                     <span className="sm:hidden">Add</span>
@@ -79,7 +79,7 @@ const Songs = () => {
                             type="button"
                             onClick={() => setActiveCategory(category)}
                             aria-pressed={isSelected}
-                            className={`inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] ${
+                            className={`inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] ${
                                 isSelected
                                     ? "bg-[#1B3764] text-white"
                                     : "border border-[#DCE3F0] bg-white text-[#1B3764] hover:bg-[#EDF0FF]"
@@ -98,7 +98,7 @@ const Songs = () => {
                     id="song-sort"
                     value={sortOrder}
                     onChange={(event) => setSortOrder(event.target.value === "title" ? "title" : "recent")}
-                    className="min-h-11 max-w-[190px] rounded-full border border-[#DCE3F0] bg-white px-4 text-sm font-medium text-[#1B3764] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                    className="min-h-11 max-w-47.5 rounded-full border border-[#DCE3F0] bg-white px-4 text-sm font-medium text-[#1B3764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                 >
                     <option value="recent">Recently added</option>
                     <option value="title">Title A–Z</option>

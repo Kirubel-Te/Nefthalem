@@ -83,7 +83,7 @@ const SingleSongPage = () => (
                             >
                                 <h2
                                     id={sectionId}
-                                    className="mb-3 text-sm font-semibold uppercase tracking-[0.1em] text-[#4C5F7C]"
+                                    className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#4C5F7C]"
                                 >
                                     {section.heading}
                                 </h2>

@@ -99,7 +99,7 @@ const AddSongPage = () => {
             <div className="mx-auto max-w-6xl">
                 <Link
                     href="/songs"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full pr-3 text-sm font-medium text-[#4C5F7C] transition-colors hover:text-[#1B3764] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full pr-3 text-sm font-medium text-[#4C5F7C] transition-colors hover:text-[#1B3764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                 >
                     <ArrowLeft size={18} aria-hidden="true" />
                     Back to songs
@@ -207,7 +207,7 @@ const AddSongPage = () => {
                                 <button
                                     type="button"
                                     onClick={addSection}
-                                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#DCE3F0] bg-white px-3 text-sm font-semibold text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#DCE3F0] bg-white px-3 text-sm font-semibold text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                                 >
                                     <Plus size={17} aria-hidden="true" />
                                     <span className="hidden sm:inline">Add section</span>
@@ -229,7 +229,7 @@ const AddSongPage = () => {
                                             type="button"
                                             onClick={() => setSections((current) => current.filter((item) => item.id !== section.id))}
                                             aria-label={`Remove section ${sectionIndex + 1}`}
-                                            className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] hover:text-[#BA1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                            className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] hover:text-[#BA1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                                         >
                                             <Trash2 size={18} aria-hidden="true" />
                                         </button>
@@ -281,7 +281,7 @@ const AddSongPage = () => {
                                                     }))}
                                                     rows={2}
                                                     placeholder={`Lyric line ${lineIndex + 1}`}
-                                                    className="min-h-11 w-full resize-y rounded-xl border border-[#DCE3F0] bg-[#F6F8FC] px-3 py-2.5 text-sm leading-6 text-[#1B3764] placeholder:text-[#8A98AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FFCA42]"
+                                                    className="min-h-11 w-full resize-y rounded-xl border border-[#DCE3F0] bg-[#F6F8FC] px-3 py-2.5 text-sm leading-6 text-[#1B3764] placeholder:text-[#8A98AD] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FFCA42]"
                                                 />
                                                 <button
                                                     type="button"
@@ -290,7 +290,7 @@ const AddSongPage = () => {
                                                         lines: current.lines.filter((item) => item.id !== line.id),
                                                     }))}
                                                     aria-label={`Remove lyric line ${lineIndex + 1} from ${section.heading}`}
-                                                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] hover:text-[#BA1A1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] hover:text-[#BA1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                                                 >
                                                     <Trash2 size={17} aria-hidden="true" />
                                                 </button>
@@ -300,7 +300,7 @@ const AddSongPage = () => {
                                     <button
                                         type="button"
                                         onClick={() => addLine(section.id)}
-                                        className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                        className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                                     >
                                         <Plus size={17} aria-hidden="true" />
                                         Add lyric line

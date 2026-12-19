@@ -28,7 +28,7 @@ const SinglePageHeader = ({ title }: SinglePageHeaderProps) => {
                 <Link
                     href="/"
                     aria-label="Back to home"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
                 >
                     <ArrowLeft size={22} aria-hidden="true" />
                 </Link>
@@ -41,7 +41,7 @@ const SinglePageHeader = ({ title }: SinglePageHeaderProps) => {
                     onClick={() => setIsLiked((liked) => !liked)}
                     aria-label={isLiked ? `Remove ${title} from favorites` : `Add ${title} to favorites`}
                     aria-pressed={isLiked}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:h-11 sm:w-11"
                 >
                     <Heart
                         size={20}
@@ -55,7 +55,7 @@ const SinglePageHeader = ({ title }: SinglePageHeaderProps) => {
                     onClick={() => setIsPinned((pinned) => !pinned)}
                     aria-label={isPinned ? `Unpin ${title}` : `Pin ${title}`}
                     aria-pressed={isPinned}
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:h-11 sm:w-11"
                 >
                     <Pin
                         size={20}
@@ -68,7 +68,7 @@ const SinglePageHeader = ({ title }: SinglePageHeaderProps) => {
                     type="button"
                     onClick={copySongLink}
                     aria-label="Copy song link"
-                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:h-11 sm:w-11"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:h-11 sm:w-11"
                 >
                     {copyStatus === "Song link copied"
                         ? <Check size={20} aria-hidden="true" />
