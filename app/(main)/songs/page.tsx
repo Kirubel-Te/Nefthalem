@@ -3,8 +3,8 @@
 import { useState } from "react"
 import type { FormEvent } from "react"
 import { Plus, X } from "lucide-react"
-import SearchBar from "../components/SearchBar"
-import SongCard from "../components/SongCard"
+import SearchBar from "../../components/SearchBar"
+import SongCard from "../../components/SongCard"
 
 const CATEGORIES = ["All", "Hymn", "Gospel", "Worship", "Traditional"]
 

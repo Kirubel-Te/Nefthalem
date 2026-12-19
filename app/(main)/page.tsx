@@ -1,7 +1,7 @@
-import SearchBar from "./components/SearchBar"
-import ScriptureVerseCard from "./components/ScriptureVerseCard"
-import SongCard from "./components/SongCard"
-import FavoriteSongCard from "./components/FavoriteSongCard"
+import SearchBar from "../components/SearchBar"
+import ScriptureVerseCard from "../components/ScriptureVerseCard"
+import SongCard from "../components/SongCard"
+import FavoriteSongCard from "../components/FavoriteSongCard"
 import Link from "next/link"
 
 const recentlyAddedSongs = [

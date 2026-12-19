@@ -1,4 +1,4 @@
-import FavoriteSongCard from "../components/FavoriteSongCard"
+import FavoriteSongCard from "../../components/FavoriteSongCard"
 
 const favoriteSongs = [
     { title: "Nefthalem Anthem", genre: "Traditional", category: "Hymn" },
