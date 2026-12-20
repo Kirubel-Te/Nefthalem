@@ -38,9 +38,9 @@ type SongSection = {
 }
 
 const inputClassName =
-    "min-h-11 w-full rounded-xl border border-[#DCE3F0] bg-white px-3 text-sm text-[#1B3764] placeholder:text-[#8A98AD] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FFCA42]"
+    "min-h-11 w-full rounded-xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container px-3 text-sm text-light-on-surface-container dark:text-dark-on-surface-container placeholder:text-light-placeholder dark:placeholder:text-dark-placeholder focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
 
-const labelClassName = "grid gap-1.5 text-sm font-medium text-[#1B3764]"
+const labelClassName = "grid gap-1.5 text-sm font-medium text-light-on-surface dark:text-dark-on-surface"
 
 const AddSongPage = () => {
     const [details, setDetails] = useState<SongDetails>({
@@ -95,11 +95,11 @@ const AddSongPage = () => {
     }
 
     return (
-        <main className="flex-1 px-4 py-7 text-[#1B3764] sm:px-6 sm:py-9">
+        <main className="flex-1 px-4 py-7 text-light-on-surface dark:text-dark-on-surface sm:px-6 sm:py-9">
             <div className="mx-auto max-w-6xl">
                 <Link
                     href="/songs"
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full pr-3 text-sm font-medium text-[#4C5F7C] transition-colors hover:text-[#1B3764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-full pr-3 text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                     <ArrowLeft size={18} aria-hidden="true" />
                     Back to songs
@@ -107,7 +107,7 @@ const AddSongPage = () => {
 
                 <header className="mb-7 mt-5">
                     <h1 className="text-3xl font-bold sm:text-4xl">Add a song</h1>
-                    <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4C5F7C] sm:text-base">
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-base">
                         Add the song details and build its lyrics one section and line at a time.
                     </p>
                 </header>
@@ -116,7 +116,7 @@ const AddSongPage = () => {
                     <div className="space-y-5">
                         <section
                             aria-labelledby="song-details-heading"
-                            className="rounded-2xl border border-[#DCE3F0] bg-white p-5 shadow-[0_2px_8px_rgba(27,55,100,0.04)] sm:p-6"
+                            className="rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 shadow-soft sm:p-6"
                         >
                             <h2 id="song-details-heading" className="text-lg font-semibold">
                                 Song details
@@ -200,14 +200,14 @@ const AddSongPage = () => {
                             <div className="flex items-end justify-between gap-3">
                                 <div>
                                     <h2 id="lyrics-heading" className="text-lg font-semibold">Lyrics</h2>
-                                    <p className="mt-1 text-sm text-[#4C5F7C]">
+                                    <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                                         Add as many sections and lines as the song needs.
                                     </p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={addSection}
-                                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#DCE3F0] bg-white px-3 text-sm font-semibold text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                    className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container px-3 text-sm font-semibold text-light-on-surface-container dark:text-dark-on-surface-container transition-colors hover:bg-light-chip dark:hover:bg-dark-chip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                                 >
                                     <Plus size={17} aria-hidden="true" />
                                     <span className="hidden sm:inline">Add section</span>
@@ -219,7 +219,7 @@ const AddSongPage = () => {
                                 <section
                                     key={section.id}
                                     aria-labelledby={`section-editor-${section.id}`}
-                                    className="rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-[0_2px_8px_rgba(27,55,100,0.04)] sm:p-5"
+                                    className="rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-4 shadow-soft sm:p-5"
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-3">
                                         <h3 id={`section-editor-${section.id}`} className="text-base font-semibold">
@@ -229,7 +229,7 @@ const AddSongPage = () => {
                                             type="button"
                                             onClick={() => setSections((current) => current.filter((item) => item.id !== section.id))}
                                             aria-label={`Remove section ${sectionIndex + 1}`}
-                                            className="flex h-10 w-10 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] hover:text-[#BA1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                            className="flex h-10 w-10 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors hover:bg-light-chip dark:hover:bg-dark-chip hover:text-error dark:hover:text-dark-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                                         >
                                             <Trash2 size={18} aria-hidden="true" />
                                         </button>
@@ -281,7 +281,7 @@ const AddSongPage = () => {
                                                     }))}
                                                     rows={2}
                                                     placeholder={`Lyric line ${lineIndex + 1}`}
-                                                    className="min-h-11 w-full resize-y rounded-xl border border-[#DCE3F0] bg-[#F6F8FC] px-3 py-2.5 text-sm leading-6 text-[#1B3764] placeholder:text-[#8A98AD] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FFCA42]"
+                                                    className="min-h-11 w-full resize-y rounded-xl border border-light-outline dark:border-dark-outline bg-light-surface-elevated dark:bg-dark-surface-elevated px-3 py-2.5 text-sm leading-6 text-light-on-surface-elevated dark:text-dark-on-surface-elevated placeholder:text-light-placeholder dark:placeholder:text-dark-placeholder focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-gold"
                                                 />
                                                 <button
                                                     type="button"
@@ -290,7 +290,7 @@ const AddSongPage = () => {
                                                         lines: current.lines.filter((item) => item.id !== line.id),
                                                     }))}
                                                     aria-label={`Remove lyric line ${lineIndex + 1} from ${section.heading}`}
-                                                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#4C5F7C] transition-colors hover:bg-[#EDF0FF] hover:text-[#BA1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors hover:bg-light-chip dark:hover:bg-dark-chip hover:text-error dark:hover:text-dark-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                                                 >
                                                     <Trash2 size={17} aria-hidden="true" />
                                                 </button>
@@ -300,7 +300,7 @@ const AddSongPage = () => {
                                     <button
                                         type="button"
                                         onClick={() => addLine(section.id)}
-                                        className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[#1B3764] transition-colors hover:bg-[#EDF0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                                        className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-light-on-surface dark:text-dark-on-surface transition-colors hover:bg-light-chip dark:hover:bg-dark-chip focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                                     >
                                         <Plus size={17} aria-hidden="true" />
                                         Add lyric line
@@ -312,30 +312,30 @@ const AddSongPage = () => {
 
                     <aside
                         aria-labelledby="preview-heading"
-                        className="rounded-2xl border border-[#DCE3F0] bg-white p-5 shadow-[0_2px_8px_rgba(27,55,100,0.04)] sm:p-6 lg:sticky lg:top-24"
+                        className="rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-5 shadow-soft sm:p-6 lg:sticky lg:top-24"
                     >
                         <div className="flex items-center justify-between gap-3">
                             <div>
                                 <h2 id="preview-heading" className="text-lg font-semibold">Live preview</h2>
-                                <p className="mt-1 text-sm text-[#4C5F7C]">Updates as you write</p>
+                                <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Updates as you write</p>
                             </div>
-                            <span className="rounded-full bg-[#EDF0FF] px-3 py-1 text-xs font-semibold text-[#1B3764]">
+                            <span className="rounded-full bg-light-chip dark:bg-dark-chip px-3 py-1 text-xs font-semibold text-light-on-chip dark:text-dark-on-chip">
                                 Draft
                             </span>
                         </div>
-                        <article className="mt-5 rounded-xl bg-[#F6F8FC] p-4 sm:p-5">
-                            <header className="border-b border-[#DCE3F0] pb-4 text-center">
-                                <h3 className="font-serif text-xl font-semibold text-[#1B3764]">
+                        <article className="mt-5 rounded-xl bg-light-surface-elevated dark:bg-dark-surface-elevated p-4 sm:p-5">
+                            <header className="border-b border-light-outline dark:border-dark-outline pb-4 text-center">
+                                <h3 className="font-serif text-xl font-semibold text-light-on-surface-elevated dark:text-dark-on-surface-elevated">
                                     {details.title.trim() || "Untitled song"}
                                 </h3>
                                 {details.writer.trim() && (
-                                    <p className="mt-1 text-sm text-[#4C5F7C]">{details.writer}</p>
+                                    <p className="mt-1 text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">{details.writer}</p>
                                 )}
                                 <div className="mt-3 flex flex-wrap justify-center gap-2">
                                     {[details.key && `Key: ${details.key}`, details.timeSignature, details.bpm && `${details.bpm} BPM`]
                                         .filter((detail): detail is string => Boolean(detail))
                                         .map((detail) => (
-                                            <span key={detail} className="rounded-full border border-[#DCE3F0] bg-white px-2.5 py-1 text-xs text-[#4C5F7C]">
+                                            <span key={detail} className="rounded-full border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container px-2.5 py-1 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
                                                 {detail}
                                             </span>
                                         ))}
@@ -343,7 +343,7 @@ const AddSongPage = () => {
                             </header>
                             <div className="mt-4 space-y-5">
                                 {sections.length === 0 && (
-                                    <p className="py-5 text-center text-sm text-[#4C5F7C]">
+                                    <p className="py-5 text-center text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                                         Add a lyric section to preview your song.
                                     </p>
                                 )}
@@ -355,22 +355,22 @@ const AddSongPage = () => {
 
                                     return (
                                         <section key={section.id} aria-label={heading}>
-                                            <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#4C5F7C]">
+                                            <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-light-on-surface-variant dark:text-dark-on-surface-variant">
                                                 {heading}
                                             </h4>
                                             {visibleLines.length > 0 ? (
-                                                <div className="space-y-1 font-serif text-base leading-7 text-[#1B3764]">
+                                                <div className="space-y-1 font-serif text-base leading-7 text-light-on-surface-elevated dark:text-dark-on-surface-elevated">
                                                     {visibleLines.map((line, index) => <p key={`${section.id}-${index}`}>{line}</p>)}
                                                 </div>
                                             ) : (
-                                                <p className="text-sm italic text-[#8A98AD]">Lyrics will appear here.</p>
+                                                <p className="text-sm italic text-light-placeholder dark:text-dark-placeholder">Lyrics will appear here.</p>
                                             )}
                                         </section>
                                     )
                                 })}
                             </div>
                         </article>
-                        <p className="mt-4 text-center text-xs leading-5 text-[#4C5F7C]">
+                        <p className="mt-4 text-center text-xs leading-5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
                             This draft is only in this page for now. It won&apos;t be saved.
                         </p>
                     </aside>

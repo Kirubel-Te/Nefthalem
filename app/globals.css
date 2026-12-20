@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface-shadow-card: 0 2px 8px rgba(27, 55, 100, 0.06);
+  --surface-shadow-card-hover: 0 4px 12px rgba(27, 55, 100, 0.08);
+  --surface-shadow-soft: 0 2px 8px rgba(27, 55, 100, 0.04);
+  --surface-shadow-profile: 0 8px 24px rgba(27, 55, 100, 0.12);
+}
+
+.dark {
+  --surface-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(206, 221, 245, 0.04);
+  --surface-shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(206, 221, 245, 0.06);
+  --surface-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(206, 221, 245, 0.03);
+  --surface-shadow-profile: 0 8px 24px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(206, 221, 245, 0.05);
+}
+
+@theme inline {
+  --color-navy: #1b3764;
+  --color-gold: #ffca42;
+  --color-on-accent: #1b3764;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-dark-error: #ff8a80;
+  --color-dark-on-error: #40110d;
+
+  --color-light-primary: #1b3764;
+  --color-light-on-primary: #ffffff;
+  --color-light-on-primary-soft: #edf0ff;
+  --color-light-primary-hover: #294878;
+  --color-light-surface: #edf0ff;
+  --color-light-on-surface: #1b3764;
+  --color-light-surface-container: #ffffff;
+  --color-light-on-surface-container: #1b3764;
+  --color-light-surface-elevated: #f6f8fc;
+  --color-light-on-surface-elevated: #1b3764;
+  --color-light-on-surface-variant: #4c5f7c;
+  --color-light-subtle-copy: #4b5563;
+  --color-light-outline: #dce3f0;
+  --color-light-chip: #edf0ff;
+  --color-light-on-chip: #1b3764;
+  --color-light-placeholder: #8a98ad;
+
+  --color-dark-primary: #ffca42;
+  --color-dark-on-primary: #1b3764;
+  --color-dark-on-primary-soft: #1b3764;
+  --color-dark-primary-hover: #ffd45a;
+  --color-dark-surface: #0f1a2e;
+  --color-dark-on-surface: #f6f8fc;
+  --color-dark-surface-container: #172a47;
+  --color-dark-on-surface-container: #f6f8fc;
+  --color-dark-surface-elevated: #1e314b;
+  --color-dark-on-surface-elevated: #f6f8fc;
+  --color-dark-on-surface-variant: #a9b7ce;
+  --color-dark-subtle-copy: #a9b7ce;
+  --color-dark-outline: #7487a3;
+  --color-dark-chip: #263b5b;
+  --color-dark-on-chip: #e8eef7;
+  --color-dark-placeholder: #a9b7ce;
+
+  --shadow-card: var(--surface-shadow-card);
+  --shadow-card-hover: var(--surface-shadow-card-hover);
+  --shadow-soft: var(--surface-shadow-soft);
+  --shadow-profile: var(--surface-shadow-profile);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface;
+  }
+}

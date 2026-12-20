@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Inter, Lora } from "next/font/google";
 import "./globals.css";
 import FooterMob from "./components/footerMob";
+import ThemeProvider from "./components/ThemeProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,12 +25,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${inter.variable} ${lora.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">
-        {children}
-        <Suspense fallback={null}>
-          <FooterMob />
-        </Suspense>
+        <ThemeProvider>
+          {children}
+          <Suspense fallback={null}>
+            <FooterMob />
+          </Suspense>
+        </ThemeProvider>
       </body>
     </html>
   );

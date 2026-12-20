@@ -17,9 +17,9 @@ const favoriteSongs = [
 
 const Home = () => {
   return (
-    <main className="flex-1 text-[#1B3764]">
+    <main className="flex-1 text-light-on-surface dark:text-dark-on-surface">
       <p className="mt-8 px-4 text-3xl font-bold">Welcome back, Kirubel</p>
-      <p className="mt-4 px-4 text-md font-light text-gray-600">
+      <p className="mt-4 px-4 text-md font-light text-light-subtle-copy dark:text-dark-subtle-copy">
         “Naphtali is a hind let loose: he giveth goodly words.”
         — Genesis 49:21 (KJV)
       </p>
@@ -30,7 +30,7 @@ const Home = () => {
       <section className="mx-auto mt-8 w-full px-4 pb-8" aria-labelledby="recently-added-heading">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h1 id="recently-added-heading" className="text-2xl font-bold">Recently Added</h1>
-          <Link href="/songs" className="shrink-0 text-sm font-semibold text-[#1B3764] hover:text-[#4C5F7C] hover:underline">
+          <Link href="/songs" className="shrink-0 text-sm font-semibold text-light-on-surface dark:text-dark-on-surface hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant hover:underline">
             See All
           </Link>
         </div>
@@ -43,7 +43,7 @@ const Home = () => {
       <section className="mx-auto mt-8 w-full px-4 pb-8" aria-labelledby="my-favorites-heading">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 id="my-favorites-heading" className="text-2xl font-bold">My Favorites</h2>
-          <Link href="/favorites" className="shrink-0 text-sm font-semibold text-[#1B3764] hover:text-[#4C5F7C] hover:underline">
+          <Link href="/favorites" className="shrink-0 text-sm font-semibold text-light-on-surface dark:text-dark-on-surface hover:text-light-on-surface-variant dark:hover:text-dark-on-surface-variant hover:underline">
             View All
           </Link>
         </div>

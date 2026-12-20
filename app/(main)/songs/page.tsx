@@ -35,20 +35,21 @@ const Songs = () => {
         )
 
     return (
-        <main className="flex-1 text-[#1B3764]">
+        <main className="flex-1 text-light-on-surface dark:text-dark-on-surface">
             <div className="mx-auto mt-8 flex w-full items-center justify-between gap-3 px-4">
-                <h1 className="min-w-0 flex-1 text-xl font-bold leading-tight sm:text-2xl lg:text-3xl">
+                <h1 className="text-3xl font-bold">
                     Explore Songs You&apos;ve Written so Far!
                 </h1>
+                
                 <div className="hidden shrink-0 items-center gap-2 lg:flex">
-                    <label htmlFor="song-sort-desktop" className="text-sm font-medium text-[#4C5F7C]">
+                    <label htmlFor="song-sort-desktop" className="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
                         Sort by
                     </label>
                     <select
                         id="song-sort-desktop"
                         value={sortOrder}
                         onChange={(event) => setSortOrder(event.target.value === "title" ? "title" : "recent")}
-                        className="min-h-11 max-w-47.5 rounded-full border border-[#DCE3F0] bg-white px-4 text-sm font-medium text-[#1B3764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                        className="min-h-11 max-w-47.5 rounded-full border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container px-4 text-sm font-medium text-light-on-surface-container dark:text-dark-on-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                     >
                         <option value="recent">Recently added</option>
                         <option value="title">Title A–Z</option>
@@ -56,13 +57,17 @@ const Songs = () => {
                 </div>
                 <Link
                     href="/add-song"
-                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1B3764] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#294878] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] sm:px-4 lg:hidden"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-light-primary dark:bg-dark-primary px-3 text-sm font-semibold text-light-on-primary dark:text-dark-on-primary transition-colors hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-4 lg:hidden"
                 >
                     <Plus size={18} aria-hidden="true" />
                     <span className="sm:hidden">Add</span>
                     <span className="hidden sm:inline">Add Song</span>
                 </Link>
             </div>
+            <p className="mt-4 px-4 text-md font-light text-light-subtle-copy dark:text-dark-subtle-copy">
+                    “Naphtali is a hind let loose: he giveth goodly words.”
+                    — Genesis 49:21 (KJV)
+                </p>
             <div className="mx-auto mt-4 w-full px-4">
                 <SearchBar />
             </div>
@@ -79,10 +84,10 @@ const Songs = () => {
                             type="button"
                             onClick={() => setActiveCategory(category)}
                             aria-pressed={isSelected}
-                            className={`inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42] ${
+                            className={`inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                                 isSelected
-                                    ? "bg-[#1B3764] text-white"
-                                    : "border border-[#DCE3F0] bg-white text-[#1B3764] hover:bg-[#EDF0FF]"
+                                    ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+                                    : "border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-container dark:text-dark-on-surface-container hover:bg-light-chip dark:hover:bg-dark-chip"
                             }`}
                         >
                             {category}
@@ -91,20 +96,20 @@ const Songs = () => {
                 })}
             </div>
             <div className="mx-auto mt-4 flex w-full items-center justify-end gap-2 px-4 lg:hidden">
-                <label htmlFor="song-sort" className="text-sm font-medium text-[#4C5F7C]">
+                <label htmlFor="song-sort" className="text-sm font-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     Sort by
                 </label>
                 <select
                     id="song-sort"
                     value={sortOrder}
                     onChange={(event) => setSortOrder(event.target.value === "title" ? "title" : "recent")}
-                    className="min-h-11 max-w-47.5 rounded-full border border-[#DCE3F0] bg-white px-4 text-sm font-medium text-[#1B3764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA42]"
+                    className="min-h-11 max-w-47.5 rounded-full border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container px-4 text-sm font-medium text-light-on-surface-container dark:text-dark-on-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                     <option value="recent">Recently added</option>
                     <option value="title">Title A–Z</option>
                 </select>
             </div>
-            <p className="mt-4 px-4 text-base font-light text-[#4C5F7C]">
+            <p className="mt-4 px-4 text-base font-light text-light-on-surface-variant dark:text-dark-on-surface-variant">
                 {filteredSongs.length} song{filteredSongs.length !== 1 ? "s" : ""} found
             </p>
             <section className="mx-auto mt-5 w-full px-4 pb-8" aria-label={`${activeCategory} songs`}>
@@ -121,7 +126,7 @@ const Songs = () => {
                         ))}
                     </div>
                 ) : (
-                    <p className="rounded-2xl border border-[#DCE3F0] bg-white p-6 text-center text-[#4C5F7C]">
+                    <p className="rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
                         No songs found in this category yet.
                     </p>
                 )}

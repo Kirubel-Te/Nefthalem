@@ -3,8 +3,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import {Heart, Home, Moon, Search, UserRound, EighthNotes, Plus} from "lucide-react"
+import {Heart, Home, Search, UserRound, EighthNotes, Plus} from "lucide-react"
 import NavigationLink from "./NavigationLink"
+import ThemeToggle from "./ThemeToggle"
 
 const Header = () => {
     const router = useRouter()
@@ -26,7 +27,7 @@ const Header = () => {
     }
 
     return(
-        <header className="flex min-h-16 items-center justify-between gap-2 border-b border-[#1B3764] px-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-0 lg:px-4">
+        <header className="flex min-h-16 items-center justify-between gap-2 border-b border-light-outline dark:border-dark-outline px-3 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-0 lg:px-4">
             <Link href="/" aria-label="Nefthalem Choir home" className="flex min-w-0 items-center gap-2">
                 <Image
                     src="/nefthalem-logo.svg"
@@ -35,7 +36,7 @@ const Header = () => {
                     height={37}
                     className="shrink-0"
                 />
-                <h1 className="truncate text-base font-bold text-[#1B3764] lg:text-[20px]">Nefthalem Choir</h1>
+                <h1 className="truncate text-base font-bold text-light-on-surface dark:text-dark-on-surface lg:text-[20px]">Nefthalem Choir</h1>
             </Link>
 
             <nav aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
@@ -45,13 +46,11 @@ const Header = () => {
             </nav>
 
             <div className="flex shrink-0 items-center gap-1 lg:justify-self-end lg:gap-2">
-                <button type="button" aria-label="Toggle dark mode" className="flex h-10 w-10 items-center justify-center p-0 lg:h-11 lg:w-11">
-                    <Moon className = "w-6 h-6 text-[#1B3764]" />
-                </button>
+                <ThemeToggle />
                 <button type="button" aria-label="Search" className="flex h-10 w-10 items-center justify-center p-0 lg:h-11 lg:w-11 cursor-pointer" onClick={focusSearchInput}>
-                    <Search className="w-6 h-6 text-[#1B3764]" />
+                    <Search className="w-6 h-6 text-light-on-surface dark:text-dark-on-surface" />
                 </button>
-                <Link href="/add-song" className="hidden min-h-11 items-center gap-2 rounded-full bg-[#1B3764] px-4 text-sm font-semibold text-[#EDF0FF] transition-colors hover:bg-[#294878] lg:flex cursor-pointer">
+                <Link href="/add-song" className="hidden min-h-11 items-center gap-2 rounded-full bg-light-primary dark:bg-dark-primary px-4 text-sm font-semibold text-light-on-primary-soft dark:text-dark-on-primary-soft transition-colors hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover lg:flex cursor-pointer">
                     <span aria-hidden="true"><Plus className="w-5 h-5" /></span>
                     <span>Add Song</span>
                 </Link>
